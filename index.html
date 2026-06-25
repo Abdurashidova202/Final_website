@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabrina.dev</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f7f7fc;
+}
+
+/* HEADER */
+
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 12%;
+    background: #fff;
+    border-bottom:1px solid #ddd;
+    z-index: 1000;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#6366f1;
+}
+
+nav{
+    display:flex;
+    gap:20px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#555;
+    font-weight:600;
+}
+
+/* HERO */
+
+.hero{
+    max-width:1300px;
+    margin:50px auto;
+    padding:0 70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:50px;
+    margin-top: 100px;
+}
+
+.left{
+    flex:1;
+}
+
+.badge{
+    padding:12px 22px;
+    border:none;
+    border-radius:30px;
+    background:#eef0ff;
+    color:#6366f1;
+    margin-bottom:30px;
+}
+
+h1{
+    font-size:64px;
+    line-height:1.1;
+    color:#111;
+}
+
+h1 span{
+    color:#6366f1;
+}
+
+.desc{
+    margin-top:25px;
+    font-size:18px;
+    line-height:1.8;
+    color:#666;
+    max-width: 500px;
+}
+
+.btns{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+}
+
+.primary{
+    background:#585bf4;
+    color:white;
+    border:none;
+    padding:14px 24px;
+    border-radius:15px;
+    font-size:15px;
+    font-weight:bold;
+}
+
+.primary:hover{
+    background: #3a3dee;
+    transform:translateY(-1px);
+    box-shadow:0 10px 20px rgba(88,91,244,0.3);
+
+}
+
+.secondary{
+    background:white;
+    color:#6366f1;
+    border:2px solid #6366f1;
+    padding:14px 24px;
+    border-radius:15px;
+    font-size:15px;
+    font-weight:bold;
+}
+
+.secondary:hover{
+    background:rgb(231, 231, 231) ;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(88,91,244,0.3);
+}
+
+.skills{
+    display:flex;
+    gap:10px;
+    margin-top:40px;
+}
+
+.skills button{
+    padding:8px 14px;
+    border:1px solid #ddd;
+    background:white;
+    border-radius:12px;
+}
+
+/* CARD */
+
+.card{
+    width:480px;
+    background:#15152e;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.top{
+    background:#101026;
+    padding:18px 25px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.top p{
+    color:#777;
+    margin:0;
+}
+
+.dots{
+    display:flex;
+    gap:8px;
+}
+
+.dots span{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    display:block;
+}
+
+.red{
+    background:#ff5f56;
+}
+
+.yellow{
+    background:#ffbd2e;
+}
+
+.green{
+    background:#27c93f;
+}
+
+.body{
+    padding:20px;
+}
+
+.body pre{
+    margin:0;
+    color:white;
+    font-size:13px;
+    line-height:1.8;
+    font-family:Consolas, monospace;
+}
+
+/* SYNTAX COLORS */
+
+.keyword{
+    color:#c792ea;
+}
+
+.property{
+    color:#82aaff;
+}
+
+.string{
+    color:#c3e88d;
+}
+
+.number{
+    color:#f78c6c;
+}
+
+.nav-link{
+    text-decoration:none;
+    color:#333;
+    transition:0.3s;
+}
+
+.nav-link.active{
+    color:#6c63ff;
+    font-weight:bold;
+}
+
+
+
+
+
+.about{
+    padding:100px 12%;
+    background:#f7f7fc;
+}
+
+.about-content{
+    display:flex;
+    justify-content:flex-start;
+}
+
+.about-text{
+    width:600px;
+}
+
+.about-text span{
+    color:#6c63ff;
+    letter-spacing:3px;
+    font-size:18px;
+}
+
+.about-text h2{
+    font-size:60px;
+    color:#1a1a3a;
+    margin:20px 0;
+}
+
+.about-text p{
+    font-size:20px;
+    line-height:1.8;
+    color:#666699;
+    margin-bottom:25px;
+}
+
+.about-stats{
+    display:flex;
+    gap:60px;
+    margin-top:40px;
+}
+
+.about-stats h3{
+    font-size:50px;
+    color:#6c63ff;
+}
+
+.about-stats p{
+    font-size:18px;
+    color:#888;
+}
+
+.about-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:60px;
+}
+
+.skills-box{
+    width:550px;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    border:1px solid #e7e7ff;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+    margin-top: 40px;
+}
+
+.skills-box h3{
+    color:#666699;
+    margin-bottom:30px;
+    letter-spacing:2px;
+}
+
+.skill{
+    margin-bottom:25px;
+}
+
+.skill-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.bar{
+    height:8px;
+    background:#e8e8ff;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    border-radius:20px;
+}
+
+.html{
+    width:90%;
+    background:#6366f1;
+}
+
+.js{
+    width:75%;
+    background:#ff5c8a;
+}
+
+.react{
+    width:60%;
+    background:#34d399;
+}
+
+.git{
+    width:70%;
+    background:#facc15;
+}
+
+
+
+.projects{
+    padding:120px 12%;
+}
+
+.small-title{
+    color:#6c63ff;
+    letter-spacing:4px;
+    font-size:15px;
+}
+
+.project-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:25px 0 50px;
+}
+
+.project-header h2{
+    font-size:60px;
+    color:#1a1a3a;
+}
+
+.filters{
+    display:flex;
+    gap:12px;
+}
+
+.filters button{
+    padding:12px 24px;
+    border-radius:30px;
+    border:1px solid #ddd;
+    background:#f4f4ff;
+    cursor:pointer;
+}
+
+.filters .active{
+    background:#6c63ff;
+    color:white;
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.project-card{
+    background:white;
+    border:1px solid #e5e5ff;
+    border-radius:25px;
+    overflow:hidden;
+}
+
+.card-top{
+    height:150px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:55px;
+}
+
+.blue{
+    background:#eef0ff;
+}
+
+.pink{
+    background: rgb(250, 216, 221);
+}
+
+.card-content{
+    padding:30px;
+}
+
+.card-content h3{
+    font-size:34px;
+    margin-bottom:15px;
+}
+
+.card-content p{
+    color:#666699;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.tags{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.tags span{
+    padding:8px 14px;
+    background:#f2f2ff;
+    border-radius:8px;
+    color:#6c63ff;
+    font-size:14px;
+}
+
+.links{
+    display:flex;
+    gap:20px;
+}
+
+.links a{
+    text-decoration:none;
+    color:#6c63ff;
+    font-weight:600;
+}
+
+.project-header h2{
+    font-size: 37px;
+}
+.project-card h3{
+    font-size: 20px;
+}
+.green{
+    background: rgb(226, 244, 226);
+}
+.purple{
+    background: rgb(253, 223, 253);
+}
+.yellow{
+    background: rgb(251, 251, 213);
+}
+
+/* BLOG SECTION STYLES */
+.blog-section {
+    padding: 100px 12%;
+    background: #f7f7fc;
+}
+
+.blog-main-title {
+    font-size: 37px;
+    color: #1a1a3a;
+    margin: 25px 0 50px;
+}
+footer h2{
+    color: white;
+}
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.blog-card {
+    background: white;
+    border: 1px solid #e5e5ff;
+    border-radius: 25px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 20px rgba(0,0,0,.02);
+    transition: transform 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+}
+
+.blog-card-title {
+    font-size: 20px;
+    color: #1a1a3a;
+    margin: 15px 0 12px 0;
+    line-height: 1.4;
+}
+
+.blog-card-text {
+    color: #666699;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.blog-card-footer {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    color: #8888bb;
+}
+
+/* Blog Badges */
+.blog-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    width: fit-content;
+}
+
+.badge-html {
+    background-color: #ffe4e6;
+    color: #f43f5e;
+}
+
+.badge-css {
+    background-color: #e0f2fe;
+    color: #0284c7;
+}
+
+.badge-js {
+    background-color: #fef9c3;
+    color: #854d0e;
+}
+
+.badge-react {
+    background-color: #f0fdf4;
+    color: #16a34a;
+}
+
+.badge-git {
+    background-color: #fce7f3;
+    color: #db2777;
+}
+
+
+
+/* CONTACT SECTION STYLES */
+.contact-section {
+    padding: 100px 12%;
+    background: #f7f7fc;
+    display: flex;
+    justify-content: center;
+}
+
+.contact-container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+}
+
+/* Chap tomon */
+.contact-left {
+    flex: 1;
+    max-width: 500px;
+}
+
+.contact-title {
+    font-size: 54px;
+    color: #1a1a3a;
+    margin: 15px 0 25px;
+    font-weight: 700;
+}
+
+.contact-desc {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #666699;
+    margin-bottom: 40px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 18px;
+}
+
+.info-item a {
+    text-decoration: none;
+    color: #4f46e5;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.info-item a:hover {
+    color: #3b82f6;
+}
+
+/* O'ng tomon - Forma kartasi */
+.contact-card {
+    flex: 1.2;
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    border: 1px solid #eef0ff;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.03);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a3a;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid #eef0ff;
+    border-radius: 12px;
+    background-color: #f9faff;
+    font-size: 16px;
+    color: #1a1a3a;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9ca3af;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+/* Xabar yuborish tugmasi */
+.submit-btn {
+    background: #6366f1;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background: #4f46e5;
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+.success-message {
+    margin-top: 20px;
+    padding: 16px;
+    background-color: #f0fdf4; 
+    border: 1px solid #bbf7d0; 
+    border-radius: 14px;
+    color: #166534; 
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: fadeIn 0.3s ease; 
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+footer {
+    background-color: #13111C; 
+    color: #A0A0AB; 
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; 
+}
+
+
+
+.dev{
+    color: #6366F1; 
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Sabrina<span>.dev</span></div>
+
+    <nav>
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#project" class="nav-link">Projects</a>
+        <a href="#blog" class="nav-link">Blog</a>
+        <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+<br><br><br>
+    <div class="left">
+
+        <button class="badge">
+            👋 Available for learning & projects
+        </button>
+
+        <h1>
+            Hi, I'm <span>Sabrina</span><br>
+            I build things<br>
+            for the web.
+        </h1>
+
+        <p class="desc">
+            A 14-year-old full stack developer in training.
+            I love turning ideas into real websites using
+            HTML, CSS, JavaScript and React.
+        </p>
+
+        <div class="btns">
+            <button class="primary">
+                See my projects
+            </button>
+
+            <button class="secondary">
+                Contact me
+            </button>
+        </div>
+
+        <div class="skills">
+            <button>HTML</button>
+            <button>CSS</button>
+            <button>JavaScript</button>
+            <button>React</button>
+            <button>Git</button>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="top">
+            <div class="dots">
+                <span class="red"></span>
+                <span class="yellow"></span>
+                <span class="green"></span>
+            </div>
+
+            <p>hello.js</p>
+        </div>
+
+        <div class="body">
+
+<pre><span class="keyword">const</span> sana = {
+  <span class="property">name</span>: <span class="string">"Sabrina"</span>,
+  <span class="property">age</span>: <span class="number">14</span>,
+  <span class="property">role</span>: <span class="string">"Web Developer"</span>,
+
+  <span class="property">skills</span>: [
+    <span class="string">"HTML"</span>,
+    <span class="string">"CSS"</span>,
+    <span class="string">"JavaScript"</span>,
+    <span class="string">"React"</span>,
+    <span class="string">"Git"</span>
+  ],
+
+  <span class="property">greet</span>: <span class="keyword">function</span>() {
+    <span class="keyword">return</span>
+    <span class="string">"Hello World! 🌍"</span>;
+  }
+};
+
+console.log(sana.greet());
+</pre>
+
+        </div>
+    </div>
+
+</section>
+
+
+
+<!--Second-about section-->
+
+
+<section id="about" class="about">
+    <div class="about-content">
+
+        <div class="about-text">
+            <span>ABOUT ME</span>
+            <h2>A young developer with big dreams</h2>
+            <p>I started learning web development and I haven't stopped since.I love how you can create something from nothing - 
+                just a blank screen and some code, and sunnedly tehere's a real website.</p>
+            <p>I'm currently learning full stack development:frontend with React, and soon databases and backend too!</p>
+
+             <div class="about-stats">
+                <div>
+                    <h3>9</h3>
+                    <p>Phases completed</p>
+                </div>
+
+                <div>
+                    <h3>6+</h3>
+                    <p>Projects built</p>
+                </div>
+
+                <div>
+                    <h3>1</h3>
+                    <p>GitHub profile</p>
+                </div>
+             </div>
+
+        </div>
+
+        <div class="skills-box">
+
+    <h3>MY SKILLS</h3>
+
+    <div class="skill">
+        <div class="skill-top">
+            <span>HTML & CSS</span>
+            <span>90%</span>
+        </div>
+        <div class="bar">
+            <div class="fill html"></div>
+        </div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-top">
+            <span>JavaScript</span>
+            <span>75%</span>
+        </div>
+        <div class="bar">
+            <div class="fill js"></div>
+        </div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-top">
+            <span>React</span>
+            <span>60%</span>
+        </div>
+        <div class="bar">
+            <div class="fill react"></div>
+        </div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-top">
+            <span>Git & GitHub</span>
+            <span>70%</span>
+        </div>
+        <div class="bar">
+            <div class="fill git"></div>
+        </div>
+    </div>
+
+</div>
+
+    </div>
+</section>
+
+
+
+     <section id="project" class="projects">
+
+    <span class="small-title">WHAT I'VE BUILT</span>
+
+    <div class="project-header">
+        <h2>My projects</h2>
+
+        <div class="filters">
+            <button class="active">All</button>
+            <button>HTML/CSS</button>
+            <button>JavaScript</button>
+            <button>React</button>
+        </div>
+    </div>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+            <div class="card-top blue">
+                🧑‍💻
+            </div>
+
+            <div class="card-content">
+                <h3>Profile Page</h3>
+
+                <p>
+                    My very first HTML page — a personal profile
+                    with info about me, styled with CSS.
+                </p>
+
+                <div class="tags">
+                    <span>html</span>
+                    <span>css</span>
+                </div>
+
+                <div class="links">
+                    <a href="#">💻 GitHub</a>
+                    <a href="#">🌐 Live demo</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="project-card">
+            <div class="card-top pink">
+                📋
+            </div>
+
+            <div class="card-content">
+                <h3>Data Table Page</h3>
+
+                <p>
+                    A HTML table showing class schedules <br>
+                    with styled borders, merging cells using <br>
+                    colspan and rowspan.
+                </p>
+
+                <div class="tags">
+                    <span>html</span>
+                    <span>css</span>
+                </div>
+
+                <div class="links">
+                    <a href="#">💻 GitHub</a>
+                    <a href="#">🌐 Live demo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="card-top green">
+             ❓
+            </div>
+
+            <div class="card-content">
+                <h3>Quiz App</h3>
+
+                <p>
+                    A 10-question JavaScript quiz with a <br>
+                    timer, score tracker, and final results <br>
+                    page.
+                </p>
+
+                <div class="tags">
+                    <span>js</span>
+                    
+                </div>
+
+                <div class="links">
+                    <a href="#">💻 GitHub</a>
+                    <a href="#">🌐 Live demo</a>
+                </div>
+            </div>
+        </div>
+         
+        <div class="project-card">
+            <div class="card-top yellow">
+                🔢
+            </div>
+
+            <div class="card-content">
+                <h3>Calculator</h3>
+
+                <p>
+                    A fully working calcular that supports <br>
+                    keyboard input, buil with vanilla <br>
+                    JavaScript DOM manipulation.
+                </p>
+
+                <div class="tags">
+                    <span>js</span>
+                    
+                </div>
+
+                <div class="links">
+                    <a href="#">💻 GitHub</a>
+                    <a href="#">🌐 Live demo</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="project-card">
+            <div class="card-top blue">
+                🌤️
+            </div>
+
+            <div class="card-content">
+                <h3>Weather App</h3>
+
+                <p>
+                    Fetches real-time weather from API. <br>
+                    Search any city and see temperature, <br>
+                    wind, humidity and more.
+                </p>
+
+                <div class="tags">
+                    <span>js</span>
+                </div>
+
+                <div class="links">
+                    <a href="#">💻 GitHub</a>
+                    <a href="#">🌐 Live demo</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="project-card">
+            <div class="card-top purple">
+                ✅
+            </div>
+
+            <div class="card-content">
+                <h3>React To-Do App</h3>
+
+                <p>
+                    A to-do list built in React using useState <br>
+                    And useEffect hooks. Data saved to <br>
+                    localStorage.
+                </p>
+
+                <div class="tags">
+                    <span>react</span>
+                    <span>js</span>
+                </div>
+
+                <div class="links">
+                    <a href="#">💻 GitHub</a>
+                    <a href="#">🌐 Live demo</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="blog" class="blog-section">
+    <span class="small-title">MY WRITINGS</span>
+    <h2 class="blog-main-title">Blog</h2>
+
+    <div class="blog-grid">
+        <article class="blog-card">
+            <span class="blog-badge badge-html">HTML</span>
+            <h3 class="blog-card-title">What I learned from building my first HTML page</h3>
+            <p class="blog-card-text">When I typed my first HTML tag and something appeared on the screen, it felt like actual magic. Here's what I discovered...</p>
+            <div class="blog-card-footer">
+                <span>June 2025</span>
+                <span>•</span>
+                <span>3 min read</span>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <span class="blog-badge badge-css">CSS</span>
+            <h3 class="blog-card-title">Why Flexbox completely changed how I think about layout</h3>
+            <p class="blog-card-text">Before flexbox I used to struggle so much with centering things. Then I typed display:flex and it was like a superpower...</p>
+            <div class="blog-card-footer">
+                <span>July 2025</span>
+                <span>•</span>
+                <span>4 min read</span>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <span class="blog-badge badge-js">JavaScript</span>
+            <h3 class="blog-card-title">My first JavaScript project — building a quiz app</h3>
+            <p class="blog-card-text">The moment JavaScript clicked for me was when I used addEventListener for the first time. Suddenly the page was responding t...</p>
+            <div class="blog-card-footer">
+                <span>August 2025</span>
+                <span>•</span>
+                <span>5 min read</span>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <span class="blog-badge badge-js">JavaScript</span>
+            <h3 class="blog-card-title">Fetching real data: my weather app journey</h3>
+            <p class="blog-card-text">Using fetch() to get real live data from an API for the first time was both exciting and confusing. Promises, async/await, JSON ...</p>
+            <div class="blog-card-footer">
+                <span>September 2025</span>
+                <span>•</span>
+                <span>6 min read</span>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <span class="blog-badge badge-react">React</span>
+            <h3 class="blog-card-title">Learning React: components make so much sense now</h3>
+            <p class="blog-card-text">At first React seemed overly complicated. Why not just use HTML? But once I understood components and props, I...</p>
+            <div class="blog-card-footer">
+                <span>October 2025</span>
+                <span>•</span>
+                <span>5 min read</span>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <span class="blog-badge badge-git">Git</span>
+            <h3 class="blog-card-title">Git saved my project — here's why every developer needs it</h3>
+            <p class="blog-card-text">I accidentally deleted half my CSS file and panicked. Then I remembered git checkout and got everything back in 5 seconds. Tha...</p>
+            <div class="blog-card-footer">
+                <span>November 2025</span>
+                <span>•</span>
+                <span>4 min read</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+
+
+<section id="contact" class="contact-section">
+    <div class="contact-container">
+        <div class="contact-left">
+            <span class="small-title">SAY HELLO</span>
+            <h2 class="contact-title">Let's connect!</h2>
+            <p class="contact-desc">
+                Have a question, a project idea, or just want to say hi? 
+                Fill in the form and I'll get back to you.
+            </p>
+            
+            <div class="contact-info">
+                <div class="info-item">
+                    <span>🐈‍⬛</span> <a href="https://github.com/Sabrina" target="_blank">github.com/Sabrina</a>
+                </div>
+            
+            </div>
+        </div>
+
+        <div class="contact-card">
+            <form action="#"class="contact-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">NAME</label>
+                        <input type="text" id="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">EMAIL</label>
+                        <input type="email" id="email" placeholder="your@email.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">SUBJECT</label>
+                    <input type="text" id="subject" placeholder="What's it about?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">MESSAGE</label>
+                    <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send message</button>
+                <div id="success-alert" class="success-message" style="display: none;">
+                    <span>✅</span> Message sent! I'll reply soon. Thanks for reaching out!
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+
+
+<footer>
+    <div class="footer-content">
+    <h2>Sabrina <span class="dev">.dev</span></h2>
+    <p class="footer-first"> Built with HTML, CSS & JavaScript - no frameworks!</p>
+    <p class="footer-second">© 2026 Sabrina. All rights reserved.</p>
+</div>
+</footer>
+
+
+
+<script>
+    const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".nav-link");
+
+window.addEventListener("scroll", () => {
+    let current = "";
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.clientHeight;
+
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+    });
+
+    navLinks.forEach(link => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+    });
+});
+
+
+
+
+const contactForm = document.querySelector('.contact-form');
+const successAlert = document.getElementById('success-alert');
+
+contactForm.addEventListener('submit', function(event) {
+
+    event.preventDefault(); 
+    
+    successAlert.style.display = 'flex';
+
+    contactForm.reset();
+    
+    setTimeout(() => {
+        successAlert.style.display = 'none';
+    }, 5000);
+});
+</script>
+</body>
+</html>
